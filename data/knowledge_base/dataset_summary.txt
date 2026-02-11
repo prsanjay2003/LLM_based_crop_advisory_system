@@ -1,0 +1,20 @@
+
+DATASET SUMMARY: Multi-Crop Disease Dataset (User Uploaded)
+-----------------------------------------------------------
+Date Processed: 2026-02-03
+Source: Local System (Downloads)
+Total Images: 21,875
+
+The "AI Agri-Bot" has been updated with knowledge from a comprehensive multi-crop disease dataset.
+This dataset covers 5 major crops (Banana, Cauliflower, Chilli, Groundnut, Radish) and 30 distinct health conditions.
+
+COVERED CLASSES:
+1. Banana: Bract Mosaic Virus, Cordana, Healthy, Insect Pest, Moko, Panama, Pestalotiopsis, Sigatoka, Yellow Sigatoka.
+2. Cauliflower: Black Rot, Bacterial Spot Rot, Downy Mildew, Healthy.
+3. Chilli: Anthracnose, Healthy, Leaf Curl, Leaf Spot, Whitefly, Yellowish.
+4. Groundnut: Early Leaf Spot, Early Rust, Healthy, Late Leaf Spot, Nutrition Deficiency, Rust.
+5. Radish: Black Leaf Spot, Downy Mildew, Flea Beetle, Healthy, Mosaic.
+
+USAGE:
+The Vision Module (Module 2) uses this schema to classify uploaded images.
+The Chat Module (Module 7) can answer questions about these specific diseases.
