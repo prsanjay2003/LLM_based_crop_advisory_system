@@ -369,286 +369,470 @@ def get_agri_bot_response(history, user_input, context=None, language="en"):
         print(f"Error with Gemini API: {e}")
         return f"Error: {str(e)} \n\n(Check console for available models)"
 
-def render_sidebar_navigation():
-    """Renders the custom navigation links in the sidebar."""
-    # Professional Sorted Navigation
-    st.page_link("1_🏠_Home_Dashboard.py", label="Home Dashboard", icon="🏠")
-    st.page_link("pages/2_📸_Crop_Doctor.py", label="AI Crop Doctor", icon="📸")
-    st.page_link("pages/3_📊_Impact_Analytics.py", label="Impact Analytics", icon="📊")
-    st.page_link("pages/4_🤝_Farmer_Forum.py", label="Farmer Forum", icon="🤝")
-    st.page_link("pages/5_💰_Market_Prices.py", label="Market Strategist", icon="💰")
-    st.page_link("pages/6_🗺️_3D_Terrain_View.py", label="3D Terrain View", icon="🗺️")
-    st.markdown("<div style='height: 10px'></div>", unsafe_allow_html=True)
-
 def render_sidebar_chatbot(context=None, language="en"):
     """
-    Render the AI Agri-Bot and Navigation in the sidebar.
+    Render beautiful 3D navigation + AI Agri-Bot in the sidebar.
+    Single-click navigation with stunning card design.
     """
     with st.sidebar:
-        # 1. Navigation First
-        render_sidebar_navigation()
+        # ── 3D Navigation CSS ──
+        st.markdown("""
+        <style>
+        /* Sidebar background with subtle gradient */
+        section[data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #f8fdf8 0%, #eef7ee 50%, #e8f5e9 100%) !important;
+        }
         
-        st.markdown("<hr style='margin: 1rem 0; opacity: 0.1;'>", unsafe_allow_html=True)
+        /* Hide default nav */
+        [data-testid="stSidebarNav"] { display: none !important; }
         
-        # 2. Chatbot Second
-        # Blue circle icon + text
-        st.markdown("<h3 style='margin-bottom: 0.5rem;'><span style='color: #1a73e8;'>●</span> AI Agri-Bot</h3>", unsafe_allow_html=True)
+        /* 3D Navigation Card Container */
+        .nav-header {
+            text-align: center;
+            padding: 1.2rem 0 0.8rem 0;
+        }
+        .nav-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1B5E20 0%, #4CAF50 50%, #2E7D32 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+        .nav-header p {
+            font-size: 0.75rem;
+            color: #78909C;
+            margin: 4px 0 0 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        /* 3D Nav Buttons */
+        section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] > div:has(> div > button[kind="secondary"]) button {
+            background: linear-gradient(145deg, #ffffff 0%, #f5f5f5 100%) !important;
+            color: #2E7D32 !important;
+            border: 1px solid rgba(46, 125, 50, 0.15) !important;
+            border-radius: 14px !important;
+            padding: 0.7rem 1rem !important;
+            font-weight: 600 !important;
+            font-size: 0.95rem !important;
+            text-align: left !important;
+            width: 100% !important;
+            box-shadow: 
+                0 4px 6px rgba(46, 125, 50, 0.08),
+                0 2px 4px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            margin-bottom: 2px !important;
+        }
+        section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] > div:has(> div > button[kind="secondary"]) button:hover {
+            background: linear-gradient(145deg, #E8F5E9 0%, #C8E6C9 100%) !important;
+            transform: translateY(-2px) scale(1.01) !important;
+            box-shadow: 
+                0 8px 16px rgba(46, 125, 50, 0.15),
+                0 4px 8px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            border-color: rgba(46, 125, 50, 0.3) !important;
+        }
+        section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] > div:has(> div > button[kind="secondary"]) button:active {
+            transform: translateY(1px) scale(0.99) !important;
+            box-shadow: 
+                0 2px 4px rgba(46, 125, 50, 0.1),
+                inset 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+        }
+        
+        /* Chatbot section styling */
+        .chat-header {
+            text-align: center;
+            padding: 0.5rem 0;
+        }
+        .chat-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #37474F;
+            margin: 0;
+        }
+        .chat-header .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            margin-right: 6px;
+            box-shadow: 0 0 6px rgba(76, 175, 80, 0.5);
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { box-shadow: 0 0 6px rgba(76, 175, 80, 0.5); }
+            50% { box-shadow: 0 0 12px rgba(76, 175, 80, 0.8); }
+        }
+        </style>
+        """, unsafe_allow_html=True)
+
+        # ── Header ──
+        st.markdown("""
+        <div class="nav-header">
+            <h2>🌾 AgriAdvisor</h2>
+            <p>Navigation</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        # ── Navigation Buttons ── (single click = navigate)
+        if st.button("🏠  Home Dashboard", key="nav_home", use_container_width=True):
+            st.switch_page("1_Home_Page.py")
+            
+        if st.button("📸  AI Advisor", key="nav_advisor", use_container_width=True):
+            st.switch_page("pages/2_Advisor.py")
+            
+        if st.button("📊  Analytics", key="nav_analytics", use_container_width=True):
+            st.switch_page("pages/3_Analytics.py")
+            
+        if st.button("👥  Community Q&A", key="nav_community", use_container_width=True):
+            st.switch_page("pages/4_Community.py")
+            
+        if st.button("📈  Market Strategist", key="nav_market", use_container_width=True):
+            st.switch_page("pages/5_Market.py")
+
+        st.markdown("<br>", unsafe_allow_html=True)
+        st.divider()
+        
+        # ── Chatbot Section ──
+        st.markdown("""
+        <div class="chat-header">
+            <h3><span class="dot"></span> AI Agri-Bot</h3>
+        </div>
+        """, unsafe_allow_html=True)
         
         # Initialize chat history
         if "messages" not in st.session_state:
             st.session_state.messages = []
 
-        # Display chat messages from history on app rerun
+        # Display chat messages
         for message in st.session_state.messages:
             with st.chat_message(message["role"]):
                 st.markdown(message["content"])
 
         # React to user input
         if prompt := st.chat_input("Ask about farming..."):
-            # Display user message in chat message container
             st.chat_message("user").markdown(prompt)
-            # Add user message to chat history
             st.session_state.messages.append({"role": "user", "content": prompt})
             
             with st.spinner("Thinking..."):
                 response = get_agri_bot_response(st.session_state.messages[:-1], prompt, context=context, language=language)
             
-            # Display assistant response in chat message container
             with st.chat_message("assistant"):
                 st.markdown(response)
-            # Add assistant response to chat history
             st.session_state.messages.append({"role": "assistant", "content": response})
 
 def apply_custom_styles():
-    """
-    Inject global 'Professional Agri-Tech' Design System.
-    Features: Deep Earthy Tones, Clean Glassmorphism, and Modern Typography.
-    """
+    """Applies premium green farming theme with 3D effects to ALL pages."""
     st.markdown(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
-
+        /* =========================================
+           🌾 AGRIADVISOR PRO — GREEN FARMING THEME
+           ========================================= */
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
         :root {
-            /* Professional Agri-Tech Palette */
-            --primary: #2C5F2D;       /* Deep Forest Green */
-            --primary-light: #4CAB5A; /* Vibrant Leaf Green */
-            --secondary: #D4A373;     /* Earthy Sand/Gold */
-            --accent: #2563EB;        /* Tech Blue for interactions */
-            
-            --bg-color: #F8F9FA;      /* Ultra Light Grey/White */
-            --bg-gradient: linear-gradient(135deg, #F8F9FA 0%, #E8F5E9 100%); /* Subtle Green Tint */
-            
-            --text-dark: #1E293B;
-            --text-gray: #64748B;
-            
-            --glass: rgba(255, 255, 255, 0.90);
-            --glass-border: rgba(255, 255, 255, 0.5);
-            --shadow-sm: 0 2px 4px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
-            --shadow-md: 0 8px 16px -4px rgba(0,0,0,0.05);
-            --shadow-lg: 0 12px 32px -8px rgba(44, 95, 45, 0.15); /* Greenish shadow */
-        }
-
-        /* ----- BASE LAYOUT ----- */
-        .stApp {
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            font-family: 'Poppins', sans-serif;
-            color: var(--text-dark);
+            --emerald-50: #ecfdf5;
+            --emerald-100: #d1fae5;
+            --emerald-200: #a7f3d0;
+            --emerald-300: #6ee7b7;
+            --emerald-400: #34d399;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --emerald-800: #065f46;
+            --emerald-900: #064e3b;
+            --forest: #1B5E20;
+            --leaf: #2E7D32;
+            --grass: #4CAF50;
+            --lime: #8BC34A;
+            --gold: #F9A825;
+            --soil: #5D4037;
+            --sky: #E3F2FD;
+            --text-dark: #1a2e1a;
+            --text-mid: #37474F;
+            --text-light: #78909C;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --shadow-3d: 0 8px 32px rgba(27, 94, 32, 0.12);
+            --shadow-hover: 0 12px 40px rgba(27, 94, 32, 0.2);
         }
         
-        /* ----- TYPOGRAPHY ----- */
-        h1, h2, h3, h4, .stMetricLabel {
-            font-family: 'Montserrat', sans-serif !important;
-        }
-
-        h1 {
-            color: #1e293b;
-            font-weight: 800 !important;
-            letter-spacing: -1px;
+        /* ── Global Font & Background ── */
+        html, body, [class*="css"] {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
         }
         
-        h2, h3 {
-            color: #1e293b;
-            font-weight: 700 !important;
-        }
-
-        /* ----- FULL WIDTH LAYOUT ----- */
-        .stApp {
-            max-width: 100% !important;
+        .main .block-container {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 30%, #f0f9ff 70%, #fefce8 100%) !important;
+            padding-top: 1rem !important;
         }
         
-        div.block-container {
-            max-width: 100% !important;
-            padding: 3.5rem 6rem !important; /* Spacious but focused */
+        /* ── Animated top border ── */
+        .main::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #1B5E20, #4CAF50, #8BC34A, #F9A825, #4CAF50, #1B5E20);
+            background-size: 300% 100%;
+            animation: gradient-flow 6s ease infinite;
+            z-index: 9999;
         }
-
-        /* Responsive Mobile Padding */
-        @media (max-width: 768px) {
-            div.block-container {
-                padding: 1.5rem 1.2rem !important;
-            }
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
-
-        /* Global Vertical Spacing between elements */
-        div.stVerticalBlock {
-            gap: 1.5rem !important;
-        }
-
-        /* Global Horizontal Spacing between columns */
-        div[data-testid="stHorizontalBlock"] {
-            gap: 2rem !important;
-        }
-
-        div[data-testid="stMarkdownContainer"] p {
-            font-size: 1.05rem;
-            line-height: 1.7;
-            color: var(--text-dark);
-        }
-
-        /* ----- SIDEBAR ----- */
+        
+        /* ── Force Sidebar Always Visible ── */
         section[data-testid="stSidebar"] {
-            background-color: #ffffff;
-            border-right: 1px solid #e2e8f0;
-            box-shadow: 2px 0 12px rgba(0,0,0,0.03);
+            width: 21rem !important;
+            min-width: 21rem !important;
+            transform: none !important;
+            position: relative !important;
+            z-index: 999 !important;
         }
+        section[data-testid="stSidebar"] > div {
+            width: 21rem !important;
+            padding-top: 0.5rem !important;
+        }
+        button[data-testid="stSidebarCollapseButton"],
+        [data-testid="collapsedControl"] {
+            display: block !important;
+            visibility: visible !important;
+        }
+        [data-testid="stSidebarNav"] { display: none !important; }
         
-        section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {
-            gap: 0.5rem !important; /* Tighter in sidebar */
-        }
-
-        section[data-testid="stSidebar"] .stMarkdown h3 {
-            color: #1a73e8;
-            border-bottom: none;
-            padding: 1.2rem 0 0.5rem 0;
-            font-size: 1.15rem;
-            font-weight: 700 !important;
-        }
-
-        /* ----- NAVIGATION LINKS ----- */
-        div[data-testid="stSidebarNav"] { display: none; }
-        
-        /* Specific Page Link Styling */
-        section[data-testid="stSidebar"] .stPageLink a {
-            color: #44546a !important;
-            font-weight: 500 !important;
-            border-radius: 12px !important;
-            padding: 12px 16px !important;
-            margin: 4px 0 !important;
-            border: 1px solid transparent !important;
-            background: transparent !important;
-            font-size: 0.95rem !important;
-            display: flex !important;
-            align-items: center !important;
-            transition: all 0.2s ease;
-        }
-        
-        section[data-testid="stSidebar"] .stPageLink a:hover {
-            background-color: #f8fafc !important;
-            border-color: #f1f5f9 !important;
-            color: var(--primary) !important;
-        }
-
-        /* ----- CARDS & CONTAINERS ----- */
-        div[data-testid="stExpander"], div[data-testid="stForm"], .ag-card {
-            background: #ffffff !important;
-            border: 1px solid #e2e8f0;
-            border-radius: 20px !important;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            padding: 2.2rem !important;
-            margin-bottom: 2rem !important;
-        }
-
-        div[data-testid="stExpander"]:hover, .ag-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--primary-light);
-        }
-
-        /* ----- METRICS ----- */
+        /* ── 3D Metric Cards ── */
         div[data-testid="stMetric"] {
-            background: #ffffff !important;
-            padding: 1.6rem !important;
-            border-radius: 20px !important;
-            border: 1px solid #f1f5f9 !important;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03) !important;
-            transition: all 0.3s ease;
+            background: var(--card-bg) !important;
+            backdrop-filter: blur(10px) !important;
+            padding: 1.2rem !important;
+            border-radius: 16px !important;
+            border: 1px solid rgba(46, 125, 50, 0.1) !important;
+            box-shadow: 
+                0 4px 16px rgba(27, 94, 32, 0.08),
+                0 2px 4px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
         }
-
-        div[data-testid="stMetricValue"] {
-            font-size: 2.4rem !important;
+        div[data-testid="stMetric"]:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: var(--shadow-hover) !important;
+            border-color: rgba(46, 125, 50, 0.25) !important;
+        }
+        div[data-testid="stMetric"] [data-testid="stMetricLabel"] {
+            color: var(--text-mid) !important;
+            font-weight: 500 !important;
+        }
+        div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+            color: var(--forest) !important;
             font-weight: 700 !important;
-            color: #1e293b !important;
         }
         
-        div[data-testid="stMetricLabel"] {
-            font-size: 0.95rem !important;
-            color: #64748b !important;
-            font-weight: 600 !important;
-            margin-bottom: 8px !important;
-        }
-
-        /* ----- BUTTONS ----- */
-        .stButton button {
-            background: #ff4b4b !important;
+        /* ── 3D Buttons (Main Content Only) ── */
+        .main .stButton button {
+            background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 40%, #4CAF50 100%) !important;
             color: white !important;
             border: none !important;
-            padding: 0.8rem 2.8rem !important;
-            border-radius: 14px !important;
-            font-weight: 700 !important;
-            box-shadow: 0 6px 16px rgba(255, 75, 75, 0.2);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            width: auto !important;
+            border-radius: 12px !important;
+            font-weight: 600 !important;
+            padding: 0.6rem 1.5rem !important;
+            font-size: 0.9rem !important;
+            letter-spacing: 0.3px !important;
+            box-shadow: 
+                0 4px 12px rgba(27, 94, 32, 0.25),
+                0 2px 4px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        .main .stButton button:hover {
+            transform: translateY(-2px) scale(1.02) !important;
+            box-shadow: 
+                0 8px 24px rgba(27, 94, 32, 0.35),
+                0 4px 8px rgba(0, 0, 0, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+        }
+        .main .stButton button:active {
+            transform: translateY(1px) !important;
         }
         
-        .stButton button:hover {
-            background: #ff3333 !important;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(255, 75, 75, 0.3);
+        /* ── 3D Cards / Containers ── */
+        .ag-card, [data-testid="stExpander"] {
+            background: var(--card-bg) !important;
+            border-radius: 16px !important;
+            border: 1px solid rgba(46, 125, 50, 0.08) !important;
+            box-shadow: var(--shadow-3d) !important;
+            transition: all 0.3s ease !important;
+        }
+        [data-testid="stExpander"]:hover {
+            box-shadow: var(--shadow-hover) !important;
         }
         
-        .stButton button:active {
-            transform: translateY(0);
-        }
-
-        /* ----- INPUT FIELDS ----- */
-        .stTextInput input, .stSelectbox div[data-baseweb="select"], .stNumberInput input {
-            background-color: #ffffff !important;
-            border: 1px solid #e2e8f0 !important;
+        /* ── Selectbox / Input Styling ── */
+        .stSelectbox > div > div,
+        .stTextInput > div > div > input,
+        .stNumberInput > div > div > input,
+        .stTextArea textarea {
             border-radius: 10px !important;
-            color: var(--text-dark) !important;
+            border: 1.5px solid rgba(46, 125, 50, 0.2) !important;
+            transition: all 0.25s ease !important;
+        }
+        .stSelectbox > div > div:focus-within,
+        .stTextInput > div > div > input:focus,
+        .stTextArea textarea:focus {
+            border-color: var(--grass) !important;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15) !important;
         }
         
-        .stTextInput input:focus, .stSelectbox div[data-baseweb="select"]:hover {
-            border-color: var(--primary) !important;
-            box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.1) !important;
+        /* ── Tabs Styling ── */
+        .stTabs [data-baseweb="tab-list"] {
+            gap: 8px;
         }
-
-        /* ----- GLOBAL ANIMATIONS ----- */
+        .stTabs [data-baseweb="tab"] {
+            background: var(--card-bg) !important;
+            border-radius: 10px !important;
+            padding: 8px 16px !important;
+            border: 1px solid rgba(46, 125, 50, 0.1) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+        }
+        .stTabs [aria-selected="true"] {
+            background: linear-gradient(135deg, var(--emerald-50), var(--emerald-100)) !important;
+            border-color: var(--grass) !important;
+        }
+        
+        /* ── Divider ── */
+        hr {
+            border-color: rgba(46, 125, 50, 0.1) !important;
+        }
+        
+        /* ── Chat Messages ── */
+        .stChatMessage { background: transparent !important; }
+        div[data-testid="stChatMessageContent"] {
+            background: var(--card-bg) !important;
+            border-radius: 14px !important;
+            border: 1px solid rgba(46, 125, 50, 0.1) !important;
+            padding: 1rem !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+        }
+        
+        /* ── Plotly Charts Container ── */
+        [data-testid="stPlotlyChart"] {
+            background: var(--card-bg) !important;
+            border-radius: 16px !important;
+            padding: 0.5rem !important;
+            box-shadow: 0 4px 16px rgba(27, 94, 32, 0.08) !important;
+            border: 1px solid rgba(46, 125, 50, 0.08) !important;
+        }
+        
+        /* ── Headers ── */
+        h1, h2, h3 {
+            color: var(--forest) !important;
+        }
+        h1 {
+            font-weight: 800 !important;
+            letter-spacing: -0.5px !important;
+        }
+        
+        /* ── Info/Success/Warning/Error Boxes ── */
+        [data-testid="stAlert"] {
+            border-radius: 12px !important;
+            border-left-width: 4px !important;
+        }
+        
+        /* ── Fade-in animation ── */
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
         
-        .animate-fade-in {
-            animation: fadeIn 0.6s ease-out;
-        }
-        
-        /* Sidebar Header and Border Styling */
-        section[data-testid="stSidebar"] {
-            background-color: #ffffff !important;
-            border-right: 1px solid #e2e8f0 !important;
-        }
-
-        /* HIDE DEFAULT STREAMLIT ELEMENTS */
-        [data-testid="stSidebarNav"] {display: none;}
-        #MainMenu {visibility: hidden;}
-        footer {visibility: hidden;}
+        /* ── Hide Streamlit Branding ── */
+        [data-testid="stToolbar"] { visibility: hidden !important; }
+        [data-testid="stDecoration"] { display: none !important; }
+        #MainMenu { visibility: hidden !important; }
+        footer { visibility: hidden !important; }
         </style>
         """,
         unsafe_allow_html=True,
     )
+
+# ---------------------------------------------------------------------------
+# Caching Decorators for Performance
+# ---------------------------------------------------------------------------
+
+@st.cache_data(ttl=3600)
+def fetch_lottie_url(url: str):
+    """Fetch lottie json with caching."""
+    try:
+        resp = requests.get(url, timeout=5)
+        if resp.ok:
+            return resp.json()
+    except Exception as e:
+        print(f"Lottie Fetch Error: {e}")
+    return None
+
+def render_lottie_animation(lottie_url="", height=200):
+    """
+    Render animated farming icon. Falls back to CSS animation if Lottie fails.
+    """
+    # Try Lottie first
+    try:
+        from streamlit_lottie import st_lottie
+        animation_json = fetch_lottie_url(lottie_url) if lottie_url else None
+        if animation_json:
+            st_lottie(animation_json, height=height, key=lottie_url)
+            return
+    except Exception:
+        pass
+    
+    # Beautiful CSS emoji animation fallback
+    # Choose icon based on context
+    if "market" in lottie_url.lower() or "tthn44" in lottie_url:
+        emoji, label = "📈", "Market"
+    elif "analyt" in lottie_url.lower() or "qp1q7m" in lottie_url:
+        emoji, label = "📊", "Analytics"
+    elif "advisor" in lottie_url.lower() or "kuhijl" in lottie_url:
+        emoji, label = "🌱", "AI Vision"
+    elif "w51pce" in lottie_url:
+        emoji, label = "🎙️", "Voice"
+    else:
+        emoji, label = "🌾", "AgriAdvisor"
+    
+    st.markdown(f"""
+    <div style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: {height}px;
+        background: linear-gradient(135deg, rgba(27,94,32,0.06) 0%, rgba(76,175,80,0.08) 50%, rgba(139,195,74,0.06) 100%);
+        border-radius: 16px;
+        border: 1px solid rgba(46,125,50,0.1);
+        overflow: hidden;
+        position: relative;
+    ">
+        <div style="
+            font-size: {height // 2}px;
+            animation: float-icon 3s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(27,94,32,0.2));
+        ">{emoji}</div>
+        <style>
+            @keyframes float-icon {{
+                0%, 100% {{ transform: translateY(0px) scale(1); }}
+                50% {{ transform: translateY(-8px) scale(1.05); }}
+            }}
+        </style>
+    </div>
+    """, unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # Voice & Audio Helpers

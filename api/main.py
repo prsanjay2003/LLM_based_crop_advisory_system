@@ -61,6 +61,15 @@ app.add_middleware(
 )
 
 
+@app.get("/")
+async def root():
+    return {
+        "message": "Welcome to AgriAdvisor Pro API",
+        "docs": "/docs",
+        "health": "/health"
+    }
+
+
 @app.get("/health", response_model=HealthResponse)
 async def health() -> HealthResponse:
     return HealthResponse(status="ok", version=app.version or "dev")
@@ -117,6 +126,7 @@ def get_orchestrator() -> LLMOrchestrator:
 async def advisor_predict(
     crop_type: str = Form(...),
     location: str = Form(...),
+    growth_stage: str = Form("Vegetative"),
     symptoms_or_image_description: str = Form(...),
     language: str = Form("en"),
     soil_ph: Optional[float] = Form(None),
@@ -130,7 +140,7 @@ async def advisor_predict(
     """
     farmer = FarmerContext(
         crop_type=crop_type,
-        growth_stage=None,
+        growth_stage=growth_stage,
         soil_ph=soil_ph,
         temperature_c=temperature_c,
         rainfall_mm=rainfall_mm,

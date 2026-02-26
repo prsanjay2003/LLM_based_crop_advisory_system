@@ -153,13 +153,25 @@ class FarmerContext(BaseModel):
     budget_per_acre_inr: Optional[float] = 5000.0
     language: str = "en"
 
+MARKET_SYSTEM_PROMPT = """
+You are an AI Agricultural Market Economist.
+Your goal is to provide ACCURATE financial advice to a farmer.
+
+Rules:
+- Analyze price trends based on crop and location.
+- Suggest BEST selling time (maximize profit).
+- Estimate profit per acre.
+- Be realistic. Do not overestimate.
+- Output JSON.
+"""
+
 
 class OrchestratorConfig(BaseModel):
     """Configuration for LLMOrchestrator."""
-    model_name: str = Field(default_factory=lambda: os.getenv("AGRIADVISOR_LLM_MODEL", "llama-3.1-8b-agri-lora"))
+    model_name: str = Field(default_factory=lambda: os.getenv("AGRIADVISOR_LLM_MODEL", "meta-llama/Meta-Llama-3-8B-Instruct"))
     api_key: str = Field(default_factory=lambda: os.getenv("AGRIADVISOR_LLM_API_KEY", ""))
     api_base: str = Field(
-        default_factory=lambda: os.getenv("AGRIADVISOR_LLM_API_BASE", "https://api.openai.com/v1")
+        default_factory=lambda: os.getenv("AGRIADVISOR_LLM_API_BASE", "https://api-inference.huggingface.co/models/meta-llama/Meta-Llama-3-8B-Instruct/v1")
     )
     request_timeout: float = 60.0
     max_retries: int = 2
@@ -167,6 +179,19 @@ class OrchestratorConfig(BaseModel):
     max_tokens: int = 1500
     use_rag: bool = True
     rag_top_k: int = 5
+    
+    # Specialized Models configuration
+    # Specialized Models configuration
+    disease_model: str = "linkanjarad/plant-disease-classification-vit" # Specialized ViT for plant diseases
+    # Alternative: "amaye15/plant-disease-identification"
+    
+    yield_model: str = "mohitv007/crop-yield-prediction-model" # Crop yield prediction
+    
+    weather_model: str = "meta-llama/Meta-Llama-3-8B-Instruct" # Llama 3 for reasoning
+    # Alternative: "google/gemma-7b-it"
+    
+    market_model: str = "mistralai/Mistral-7B-Instruct-v0.2" # Mistral for financial/market advice
+
 
     @field_validator("api_key")
     @classmethod
@@ -189,11 +214,14 @@ class LLMClient:
         self._config = config
         self._client = OpenAI(api_key=config.api_key, base_url=config.api_base)
 
-    def chat_completion(self, messages: List[Dict[str, str]]) -> str:
+    def chat_completion(self, messages: List[Dict[str, str]], model: Optional[str] = None) -> str:
         for attempt in range(self._config.max_retries + 1):
             try:
+                # Use specific model if provided, otherwise default to config model
+                model_to_use = model if model else self._config.model_name
+                
                 response = self._client.chat.completions.create(
-                    model=self._config.model_name,
+                    model=model_to_use,
                     messages=messages,
                     temperature=self._config.temperature,
                     max_tokens=self._config.max_tokens,
@@ -334,8 +362,132 @@ class LLMOrchestrator:
             {"role": "user", "content": user_prompt}
         ]
         
-        raw = self.llm_client.chat_completion(messages)
-        return self._parse_output(raw, retrieval, farmer)
+        # 1. Main Reasoning (Modules 1-5, 7) using Default Model (Llama 3)
+        raw_main = self.llm_client.chat_completion(messages)
+        main_analysis = self._parse_output(raw_main, retrieval, farmer)
+        
+        # 2. Specialized Market Analysis (Module 6) using Market Model (Mistral)
+        market_analysis = self._generate_market_analysis(farmer)
+        
+        # 3. Specialized Yield Analysis (Module 5) using Yield Model
+        yield_analysis = self._generate_yield_analysis(farmer)
+
+        # 4. Specialized Disease Analysis (Module 2) if symptoms present
+        disease_analysis = None
+        if farmer.symptoms_or_image_description and len(farmer.symptoms_or_image_description) > 5:
+            disease_analysis = self._generate_disease_analysis(farmer)
+        
+        # 5. Merge Results (Override Modules with specialized results)
+        if market_analysis:
+            main_analysis.module_6_market_advisor = market_analysis
+        
+        if yield_analysis:
+            main_analysis.module_5_yield_analytics = yield_analysis
+            
+        if disease_analysis:
+            main_analysis.module_2_disease_detection = disease_analysis
+            
+        main_analysis.model_name = f"{self.llm_config.model_name} + Expert Models"
+            
+        return main_analysis
+
+    def _generate_yield_analysis(self, farmer: FarmerContext) -> Optional[YieldAnalyticsModule]:
+        """
+        Specialized sub-call for Yield Prediction.
+        """
+        # Note: True yield models usually need structured regression input. 
+        # We try to prompt it or simulate the interface.
+        prompt = f"""
+        Predict crop yield for:
+        Crop: {farmer.crop_type}
+        Location: {farmer.location}
+        Soil: pH {farmer.soil_ph}, N {farmer.soil_n}, P {farmer.soil_p}, K {farmer.soil_k}
+        Rain: {farmer.rainfall_mm}mm
+        Temp: {farmer.temperature_c}C
+        
+        Output JSON: {{ "expected_yield": "...", "yield_change": "...", "key_factor": "..." }}
+        """
+        
+        messages = [
+            {"role": "system", "content": "You are a Crop Yield Estimation AI. Return JSON only."},
+            {"role": "user", "content": prompt}
+        ]
+        
+        raw = self.llm_client.chat_completion(messages, model=self.llm_config.yield_model)
+        try:
+            cleaned = raw.replace("```json", "").replace("```", "").strip()
+            if "{" in cleaned:
+                cleaned = "{" + cleaned.split("{", 1)[1]
+            if "}" in cleaned:
+                cleaned = cleaned.rsplit("}", 1)[0] + "}"
+            data = json.loads(cleaned)
+            return YieldAnalyticsModule(**data)
+        except:
+            return None
+
+    def _generate_disease_analysis(self, farmer: FarmerContext) -> Optional[DiseaseDetectionModule]:
+        """
+        Specialized sub-call for Disease Detection using the Disease Model.
+        """
+        prompt = f"""
+        Analyze symptoms: {farmer.symptoms_or_image_description}
+        Crop: {farmer.crop_type}
+        
+        Identify disease/pest from dataset classes.
+        Output JSON: {{ "detected_issue": "...", "severity": "...", "confidence": "..." }}
+        """
+        
+        messages = [
+            {"role": "system", "content": "You are a Plant Pathologist. Return JSON only."},
+            {"role": "user", "content": prompt}
+        ]
+        
+        raw = self.llm_client.chat_completion(messages, model=self.llm_config.disease_model)
+        try:
+            cleaned = raw.replace("```json", "").replace("```", "").strip()
+            if "{" in cleaned:
+                cleaned = "{" + cleaned.split("{", 1)[1]
+            if "}" in cleaned:
+                cleaned = cleaned.rsplit("}", 1)[0] + "}"
+            data = json.loads(cleaned)
+            return DiseaseDetectionModule(**data)
+        except:
+            return None
+
+    def _generate_market_analysis(self, farmer: FarmerContext) -> Optional[MarketAdvisorModule]:
+        """
+        Specialized sub-call to getting accurate market data using Mistral.
+        """
+        prompt = f"""
+        Crop: {farmer.crop_type}
+        Location: {farmer.location}
+        Current Date: {time.strftime('%Y-%m-%d')}
+        
+        Task: Provide financial market advice.
+        Output JSON: {{ "expected_price": "...", "best_selling_time": "...", "estimated_profit": "..." }}
+        """
+        
+        messages = [
+            {"role": "system", "content": MARKET_SYSTEM_PROMPT},
+            {"role": "user", "content": prompt}
+        ]
+        
+        raw = self.llm_client.chat_completion(messages, model=self.llm_config.market_model)
+        
+        try:
+             # Clean strict JSON
+            cleaned = raw.replace("```json", "").replace("```", "").strip()
+            # Handle potential partial JSON or text wrapping
+            if "{" in cleaned:
+                cleaned = "{" + cleaned.split("{", 1)[1]
+            if "}" in cleaned:
+                cleaned = cleaned.rsplit("}", 1)[0] + "}"
+                
+            data = json.loads(cleaned)
+            return MarketAdvisorModule(**data)
+        except Exception as e:
+            logger.warning(f"Market Model failed: {e}")
+            return None
 
     def _retrieve_context(self, farmer: FarmerContext, pest_image: Optional[Any] = None) -> RetrievalResult:
         query = f"{farmer.crop_type} {farmer.symptoms_or_image_description} farming {farmer.location}"
@@ -365,7 +517,8 @@ class LLMOrchestrator:
             {"role": "user", "content": user_prompt}
         ]
         
-        raw = self.llm_client.chat_completion(messages)
+        # Use Weather/Climate specialized model
+        raw = self.llm_client.chat_completion(messages, model=self.llm_config.weather_model)
         
         try:
             # Clean strict JSON
@@ -397,7 +550,8 @@ class LLMOrchestrator:
             {"role": "user", "content": user_prompt}
         ]
         
-        raw = self.llm_client.chat_completion(messages)
+        # Use Market/Planning specialized model for general interactions
+        raw = self.llm_client.chat_completion(messages, model=self.llm_config.market_model)
         
         try:
             # Clean strict JSON
@@ -480,7 +634,8 @@ class LLMOrchestrator:
                 best_selling_time="3 weeks from harvest", 
                 estimated_profit=profit
             ),
-            module_7_chat_response=f"Note: usage limit reached or API key missing. I am running in Simulation Mode based on historical data for {crop}. Verify field conditions manually."
+            module_7_chat_response=f"Note: usage limit reached or API key missing. I am running in Simulation Mode based on historical data for {crop}. Verify field conditions manually.",
+            model_name=self.llm_config.model_name
         )
 
     def _ensure_rag_ready(self):
