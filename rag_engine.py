@@ -24,31 +24,16 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
-try:
-    import faiss  # type: ignore
-except ImportError as e:  # pragma: no cover - runtime dependency check
-    faiss = None  # type: ignore
-
-try:
-    from sentence_transformers import SentenceTransformer
-except ImportError:  # pragma: no cover
-    SentenceTransformer = None  # type: ignore
-
-try:
-    from transformers import CLIPModel, CLIPProcessor
-except ImportError:  # pragma: no cover
-    CLIPModel = None  # type: ignore
-    CLIPProcessor = None  # type: ignore
-
-try:
-    from llama_index.core import Document, StorageContext, VectorStoreIndex
-    from llama_index.core.node_parser import TokenTextSplitter
-    from llama_index.vector_stores.faiss import FaissVectorStore
-except ImportError as e:  # pragma: no cover
-    raise ImportError(
-        "llama_index and llama_index.vector_stores.faiss are required for rag_engine. "
-        "Install with: pip install llama-index llama-index-vector-stores-faiss"
-    ) from e
+# Deferred heavy imports for performance
+faiss = None
+SentenceTransformer = None
+CLIPModel = None
+CLIPProcessor = None
+Document = None
+StorageContext = None
+VectorStoreIndex = None
+TokenTextSplitter = None
+FaissVectorStore = None
 
 
 logger = logging.getLogger("agriadvisor.rag_engine")
@@ -87,11 +72,12 @@ class TextEmbedder:
     """Sentence-BioBERT based text embedding wrapper."""
 
     def __init__(self, model_name: str) -> None:
-        if SentenceTransformer is None:  # pragma: no cover
-            raise ImportError(
-                "sentence-transformers is required for TextEmbedder. "
-                "Install with: pip install sentence-transformers"
-            )
+        global SentenceTransformer
+        if SentenceTransformer is None:
+            logger.info("Deferred loading: sentence_transformers")
+            from sentence_transformers import SentenceTransformer as ST
+            SentenceTransformer = ST
+        
         logger.info("Loading SentenceTransformer model: %s", model_name)
         self._model = SentenceTransformer(model_name)
 
@@ -111,11 +97,13 @@ class ImageEmbedder:
     """CLIP-based image embedding wrapper for multimodal RAG."""
 
     def __init__(self, model_name: str) -> None:
-        if CLIPModel is None or CLIPProcessor is None:  # pragma: no cover
-            raise ImportError(
-                "transformers[torch] with CLIPModel and CLIPProcessor is required for ImageEmbedder. "
-                "Install with: pip install 'transformers[torch]'"
-            )
+        global CLIPModel, CLIPProcessor
+        if CLIPModel is None or CLIPProcessor is None:
+            logger.info("Deferred loading: transformers (CLIP)")
+            from transformers import CLIPModel as CM, CLIPProcessor as CP
+            CLIPModel = CM
+            CLIPProcessor = CP
+        
         logger.info("Loading CLIP model: %s", model_name)
         self._model = CLIPModel.from_pretrained(model_name)
         self._processor = CLIPProcessor.from_pretrained(model_name)
@@ -147,14 +135,15 @@ class RagEngine:
     """
 
     def __init__(self, config: Optional[RagConfig] = None) -> None:
-        self.config = config or RagConfig()
-        logger.info("Initializing RagEngine with config: %s", asdict(self.config))
+        global faiss, Document
+        if faiss is None:
+            import faiss as FA
+            faiss = FA
+        if Document is None:
+            from llama_index.core import Document as D
+            Document = D
 
-        if faiss is None:  # pragma: no cover
-            raise ImportError(
-                "faiss is required for RagEngine. "
-                "Install with: pip install faiss-cpu"
-            )
+        self.config = config or RagConfig()
 
         self.text_embedder = TextEmbedder(self.config.text_embed_model_name)
         self.image_embedder: Optional[ImageEmbedder] = None  # Lazy init
@@ -319,9 +308,12 @@ class RagEngine:
             len(self._documents),
         )
 
-    def _build_index(self, documents: List[Document], rebuild: bool = False) -> None:
-        """Build (or rebuild) the FAISS index from documents."""
         logger.info("Building FAISS index over %d raw documents", len(documents))
+        
+        global TokenTextSplitter
+        if TokenTextSplitter is None:
+            from llama_index.core.node_parser import TokenTextSplitter as TTS
+            TokenTextSplitter = TTS
 
         splitter = TokenTextSplitter(
             chunk_size=self.config.chunk_size_tokens,
@@ -469,6 +461,12 @@ class RagEngine:
         if not text.strip():
             logger.warning("Empty text file skipped: %s", path)
             return []
+        
+        global Document
+        if Document is None:
+            from llama_index.core import Document as D
+            Document = D
+            
         meta = {"source": str(path), "type": "text"}
         return [Document(text=text, metadata=meta)]
 
@@ -476,6 +474,11 @@ class RagEngine:
     def _load_json_file(path: Path) -> List[Document]:
         with path.open("r", encoding="utf-8") as f:
             data = json.load(f)
+
+        global Document
+        if Document is None:
+            from llama_index.core import Document as D
+            Document = D
 
         docs: List[Document] = []
 
@@ -502,6 +505,8 @@ class RagEngine:
 
         if not docs:
             logger.warning("No valid text entries found in JSON file: %s", path)
+
+        return docs
 
         return docs
 

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Hub — AgriAdvisor Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Shared Header -->
+        <header style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 2rem 0;">
+            <div style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--neon-cyan);">
+                AgriAdvisor <span style="color: var(--neon-green);">Pro</span>
+            </div>
+            <nav style="display: flex; gap: 2rem;">
+                <a href="index.html" class="nav-l">Overview</a>
+                <a href="advisor.html" class="nav-l">Advisor</a>
+                <a href="market.html" class="nav-l">Market</a>
+                <a href="analytics.html" class="nav-l">Analytics</a>
+                <a href="community.html" class="nav-l-active">Community</a>
+            </nav>
+            <div style="display: flex; gap: 1rem;">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <button class="btn">Deploy App</button>
+            </div>
+        </header>
+
+        <section class="hero-banner" style="height: 220px;">
+            <div class="hero-content">
+                <h1 class="hero-title">Community Global Hub</h1>
+                <p class="hero-subtitle">Engage with fellow verified farmers in Karnataka. Share pest reports, success stories, and verified peer insights.</p>
+            </div>
+        </section>
+
+        <div style="display: grid; grid-template-columns: 1fr 2.5fr; gap: 2rem; margin-top: -1.5rem; position: relative; z-index: 10;">
+            
+            <!-- Community Members Sidebar -->
+            <div class="ag-card" style="padding: 1.5rem; background: var(--glass-bg); height: fit-content;">
+                <h3 style="font-size: 1.1rem; margin-bottom: 1.5rem;">Verified Experts (5)</h3>
+                <div id="comm-members" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="m-row" style="display:flex; align-items:center; gap: 1rem; border-bottom: 1px solid rgba(136,176,75,0.1); padding-bottom: 0.8rem;">
+                        <span style="background: var(--neon-green); color: #fff; border-radius: 50%; width: 35px; height: 35px; display: flex; align-items:center; justify-content:center; font-weight: 800; font-size:0.8rem;">SAN</span>
+                        <div><div style="font-weight: 700; font-size: 0.9rem;">Sanjay K.</div><div style="font-size:0.75rem; color:var(--text-muted);">Paddy Expert</div></div>
+                    </div>
+                    <div class="m-row" style="display:flex; align-items:center; gap: 1rem; border-bottom: 1px solid rgba(136,176,75,0.1); padding-bottom: 0.8rem;">
+                        <span style="background: var(--neon-cyan); color: #fff; border-radius: 50%; width: 35px; height: 35px; display: flex; align-items:center; justify-content:center; font-weight: 800; font-size:0.8rem;">AMI</span>
+                        <div><div style="font-weight: 700; font-size: 0.9rem;">Amit R.</div><div style="font-size:0.75rem; color:var(--text-muted);">Irrigation Lead</div></div>
+                    </div>
+                    <div class="m-row" style="display:flex; align-items:center; gap: 1rem; border-bottom: 1px solid rgba(136,176,75,0.1); padding-bottom: 0.8rem;">
+                        <span style="background: var(--accent-gold); color: #fff; border-radius: 50%; width: 35px; height: 35px; display: flex; align-items:center; justify-content:center; font-weight: 800; font-size:0.8rem;">RAV</span>
+                        <div><div style="font-weight: 700; font-size: 0.9rem;">Ravi M.</div><div style="font-size:0.75rem; color:var(--text-muted);">Mango Specialist</div></div>
+                    </div>
+                    <div class="m-row" style="display:flex; align-items:center; gap: 1rem; border-bottom: 1px solid rgba(136,176,75,0.1); padding-bottom: 0.8rem;">
+                        <span style="background: #4a90e2; color: #fff; border-radius: 50%; width: 35px; height: 35px; display: flex; align-items:center; justify-content:center; font-weight: 800; font-size:0.8rem;">NAV</span>
+                        <div><div style="font-weight: 700; font-size: 0.9rem;">Naveen D.</div><div style="font-size:0.75rem; color:var(--text-muted);">Soil Health Eng</div></div>
+                    </div>
+                    <div class="m-row" style="display:flex; align-items:center; gap: 1rem;">
+                        <span style="background: #ff3366; color: #fff; border-radius: 50%; width: 35px; height: 35px; display: flex; align-items:center; justify-content:center; font-weight: 800; font-size:0.8rem;">PUN</span>
+                        <div><div style="font-weight: 700; font-size: 0.9rem;">Puneeth G.</div><div style="font-size:0.75rem; color:var(--text-muted);">Agronomist</div></div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 2rem; font-size: 0.85rem;">Invite Peers</button>
+            </div>
+
+            <!-- Global Feed & Interactive Chatting -->
+            <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+                
+                <!-- Create Post Module -->
+                <div class="create-post-hub ag-card" style="padding: 1.5rem; background: #fff; border: 2px solid var(--neon-green); box-shadow: 0 10px 25px rgba(136,176,75,0.1);">
+                    <h3 style="margin-bottom: 1rem; justify-content: flex-start; color: var(--neon-green);">Ask Community Expert</h3>
+                    <textarea placeholder="Describe your farm issue or ask a question in Kannada, Hindi or English..." style="width: 100%; height: 100px; border: 1px solid #eee; border-radius: 12px; padding: 1.2rem; font-family: inherit; font-size: 0.95rem; background: rgba(136,176,75,0.02);"></textarea>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                        <div style="display: flex; gap: 1.5rem; color: var(--text-muted); font-size: 0.85rem;">
+                            <span style="cursor: pointer;"><img src="https://img.icons8.com/ios/50/5a5a5a/camera.png" width="18"> Photo</span>
+                            <span style="cursor: pointer;"><img src="https://img.icons8.com/ios/50/5a5a5a/marker.png" width="18"> Tag Location</span>
+                        </div>
+                        <button class="btn" style="padding: 0.7rem 2rem;">Post Question</button>
+                    </div>
+                </div>
+
+                <!-- Global Threads -->
+                <div class="community-thread ag-card" style="padding: 1.5rem; border-left: 5px solid var(--neon-cyan);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <h3 style="margin-bottom: 0.5rem;">Pest attack on Mango in Mandya. What should I do?</h3>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">URGENT</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-top: 0.5rem;">
+                        I am seeing small black spots on my mango leaves. Is it anthracnose or something else? I need a quick organic protocol.
+                    </p>
+                    <div style="margin-top: 1.5rem; display: flex; gap: 2rem; font-size: 0.8rem; color: var(--text-muted); align-items:center;">
+                        <span> Sanjay K.</span>
+                        <span style="color: var(--neon-green); font-weight:700;">12 Replies</span>
+                        <button class="btn btn-secondary" style="font-size:0.75rem; padding: 0.4rem 1rem;">Reply</button>
+                        <button class="btn btn-secondary" style="font-size:0.75rem; padding: 0.4rem 1rem;">Expert Response</button>
+                    </div>
+                    <!-- Nested Expert Answer Sample -->
+                    <div style="margin-top: 1.2rem; background: rgba(122, 48, 40, 0.04); padding: 1rem; border-radius: 12px; margin-left: 1.5rem; border-left: 3px solid var(--neon-cyan);">
+                        <div style="font-weight: 800; font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 0.4rem;">Puneeth G. (Expert Agronomist) </div>
+                        <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.4;">Based on the current weather in Mandya, this is likely Anthracnose due to morning dew humidity. Use organic Copper-based fungicide immediately.</p>
+                    </div>
+                </div>
+
+                <!-- Thread 2 Sample -->
+                <div class="community-thread ag-card" style="padding: 1.5rem; border-left: 5px solid var(--neon-green);">
+                    <h3 style="margin-bottom: 0.5rem;">Successful drip irrigation implementation in Raichur!</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-top: 0.5rem;">
+                        Saving almost 35% water compared to flood irrigation. Ready to share my layout with any farmer interested.
+                    </p>
+                    <div style="margin-top: 1.5rem; display: flex; gap: 2rem; font-size: 0.8rem; color: var(--text-muted); align-items:center;">
+                        <span> Amit R.</span>
+                        <span style="color: var(--neon-green); font-weight:700;">4 Replies</span>
+                        <button class="btn btn-secondary" style="font-size:0.75rem; padding: 0.4rem 1rem;">View Discussion</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <script src="main.js"></script>
+    <script src="bot.js"></script>
+</body>
+</html>

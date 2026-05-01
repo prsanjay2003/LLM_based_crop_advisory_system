@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Hub — AgriAdvisor Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 2rem 0;">
+            <div style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--neon-cyan);">
+                AgriAdvisor <span style="color: var(--neon-green);">Pro</span>
+            </div>
+            <nav style="display: flex; gap: 2rem;">
+                <a href="index.html" class="nav-l">Overview</a>
+                <a href="advisor.html" class="nav-l">Advisor</a>
+                <a href="market.html" class="nav-l">Market</a>
+                <a href="analytics.html" class="nav-l-active">Analytics</a>
+                <a href="community.html" class="nav-l">Community</a>
+            </nav>
+            <div style="display: flex; gap: 1rem;">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <button class="btn">Deploy App</button>
+            </div>
+        </header>
+
+        <section class="hero-banner" style="height: 220px;">
+            <div class="hero-content">
+                <h1 class="hero-title">Precision Analytics Hub</h1>
+                <p class="hero-subtitle">Visualizing yield trends, resource efficiency, and sustainable farming metrics across your entire agricultural landholding.</p>
+            </div>
+        </section>
+
+        <!-- Dynamic Context for Analytics -->
+        <div class="ag-card" style="margin-top: -1.5rem; position: relative; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; align-items: flex-end; padding: 1.5rem;">
+            <div><label class="label-tiny">District</label><select id="an-dist" class="input-minimal"><option>Mandya</option></select></div>
+            <div><label class="label-tiny">Taluk</label><select id="an-taluk" class="input-minimal"><option>Maddur</option></select></div>
+            <div><label class="label-tiny">Crop Segment</label><select id="an-crop" class="input-minimal"><option>Overall Farm</option><option>Paddy</option></select></div>
+            <button class="btn" style="height: 48px;">Generate Monthly Report</button>
+        </div>
+
+        <div class="bento-grid" style="margin-top: 1.5rem; grid-template-columns: repeat(3, 1fr);">
+            <!-- Yield Trend Chart -->
+            <div class="ag-card" style="grid-column: span 2; border-top: 5px solid var(--neon-green);">
+                <h3><img src="https://img.icons8.com/ios-filled/50/88b04b/line-chart.png" width="20"> Yield Trend (Monthly)</h3>
+                <div style="height: 300px; background: rgba(136, 176, 75, 0.05); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); padding: 2rem;">
+                    [Interactive Yield Chart Mockup: Stable Uptrend +12%]
+                </div>
+            </div>
+
+            <!-- Side Metrics -->
+            <div class="ag-card" style="display: flex; flex-direction: column; justify-content: center; gap: 2rem; border-left: 5px solid var(--neon-cyan);">
+                <div style="text-align: center;">
+                    <div class="card-value" style="font-size: 3rem; color: var(--neon-cyan);">94%</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Health Efficiency Index</div>
+                </div>
+                <hr style="opacity:0.1; width: 100%;">
+                <div style="text-align: center;">
+                    <div class="card-value" style="font-size: 1.8rem; color: var(--neon-green);">+1.44 Tons</div>
+                    <div style="color: var(--text-muted); font-size: 0.85rem;">Projected Surplus (vs Avg)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bento-grid" style="margin-top: 1rem; grid-template-columns: 1fr 1fr 1fr;">
+            <!-- Water Saving Seasonally -->
+            <div class="ag-card" style="border-top: 5px solid #4a90e2;">
+                <h3><img src="https://img.icons8.com/ios-filled/50/4a90e2/water.png" width="20"> Water Saving</h3>
+                <div class="card-value">22%</div>
+                <div class="card-footer">Efficiency over 3 Seasons</div>
+                <div style="height: 120px; background: rgba(74, 144, 226, 0.05); margin-top: 1rem; border-radius: 12px;"></div>
+            </div>
+
+            <!-- Carbon Saving -->
+            <div class="ag-card" style="border-top: 5px solid var(--neon-green);">
+                <h3><img src="https://img.icons8.com/ios-filled/50/88b04b/co2.png" width="20"> Carbon Saving</h3>
+                <div class="card-value">1.4T</div>
+                <div class="card-footer">CO2 Offset (Net Positive)</div>
+                <div style="height: 120px; background: rgba(136, 176, 75, 0.05); margin-top: 1rem; border-radius: 12px;"></div>
+            </div>
+
+            <!-- Fertilizer Efficiency -->
+            <div class="ag-card" style="border-top: 5px solid var(--accent-gold);">
+                <h3><img src="https://img.icons8.com/ios-filled/50/D4A76A/sprout.png" width="20"> NPK Efficiency</h3>
+                <div class="card-value">₹4,200</div>
+                <div class="card-footer">Saving vs Conventional Methods</div>
+                <div style="height: 120px; background: rgba(212, 167, 106, 0.05); margin-top: 1rem; border-radius: 12px;"></div>
+            </div>
+        </div>
+
+    </div>
+    <script src="main.js"></script>
+    <script src="bot.js"></script>
+</body>
+</html>

@@ -36,26 +36,30 @@ KARNATAKA_DATA = {
 }
 
 ALL_CROPS = [
-    # Cereals
-    "Paddy (Rice)", "Ragi (Finger Millet)", "Jowar (Sorghum)", "Bajra (Pearl Millet)", "Maize", "Wheat",
-    
-    # Pulses
-    "Tur (Red Gram)", "Bengal Gram (Chickpea)", "Green Gram", "Black Gram", "Horse Gram", "Cowpea",
-    
-    # Oilseeds
-    "Groundnut", "Sunflower", "Soybean", "Sesame", "Mustard",
-    
-    # Commercial
-    "Sugarcane", "Cotton", "Tobacco", "Arecanut", "Coconut", "Coffee", "Tea",
-    
-    # Fruits
-    "Mango", "Banana", "Grapes", "Pomegranate", "Papaya", "Sapota", "Guava", "Watermelon", "Jackfruit",
-    
-    # Vegetables
-    "Tomato", "Onion", "Potato", "Brinjal", "Chilli", "Okra", "Cabbage", "Beans", "Carrot", "Beetroot",
-    
-    # Spices
-    "Pepper", "Cardamom", "Ginger", "Turmeric"
+    "apple_fuji", "apple_golden", "apple_granny", "apple_ligol",
+    "apple_red_delicious", "apple_spartan", "apricot_armenian",
+    "apricot_jerdel", "avocado_hass", "avocado_zutano",
+    "banana_mini", "banana_yellow", "beet_round",
+    "cabbage_broccoli", "cabbage_cauliflower", "cabbage_peking",
+    "cabbage_white", "carrot_carrot", "corn_corn",
+    "cucumber_long", "cucumber_medium", "daikon_daikon",
+    "garlic_garlic", "grapefruit_grapefruit",
+    "grape_black", "grape_green", "grape_pink",
+    "kiwi_kiwi", "lemon_orange", "lemon_yellow", "lime_lime",
+    "mango_mango", "melon_torpeda",
+    "nectarine_flat", "nectarine_round",
+    "onion_purple", "onion_white", "orange_orange",
+    "pear_conference", "pear_williams_rouge",
+    "pepper_chili", "pepper_sweet_elonged", "pepper_sweet_green",
+    "pepper_sweet_red", "pepper_sweet_yellow",
+    "plum_pink", "plum_purple",
+    "pomegranate_pomegranate", "pomelo_pomelo",
+    "potato_pink", "potato_yellow", "pumpkin_elonged",
+    "raddish_elonged", "raddish_round", "salad_green",
+    "tangerine_tangerine",
+    "tomato_bull_heart", "tomato_cherry_red", "tomato_cherry_yellow",
+    "tomato_pink", "tomato_slivka", "tomato_yellow",
+    "watermelon_elonged", "zucchini_green", "zucchini_white"
 ]
 
 ALL_CROPS.sort()

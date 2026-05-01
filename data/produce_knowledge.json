@@ -1,0 +1,32 @@
+{
+    "apple_fuji": {
+        "description": "Large, sweet, and crisp apple with a red/yellow skin. Originated in Japan.",
+        "ideal_ph": "6.0 - 7.0",
+        "harvest_season": "Late Autumn",
+        "common_issues": "Apple Scab, Fire Blight"
+    },
+    "banana_yellow": {
+        "description": "The common Cavendish banana. High in potassium, starch turns to sugar as it ripens.",
+        "ideal_ph": "5.5 - 6.5",
+        "harvest_season": "Year-round",
+        "common_issues": "Panama Disease, Black Sigatoka"
+    },
+    "broccoli_green": {
+        "description": "Edible green plant in the cabbage family whose large flowering head is eaten as a vegetable.",
+        "ideal_ph": "6.0 - 7.0",
+        "harvest_season": "Cool season",
+        "common_issues": "Clubroot, Downy Mildew"
+    },
+    "carrot_orange": {
+        "description": "Crunchy root vegetable, typically orange in color, rich in beta-carotene.",
+        "ideal_ph": "6.0 - 6.8",
+        "harvest_season": "3-4 months after sowing",
+        "common_issues": "Carrot Fly, Leaf Blight"
+    },
+    "tomato_cherry": {
+        "description": "Small, round type of tomato that is often sweeter than large tomatoes.",
+        "ideal_ph": "6.2 - 6.8",
+        "harvest_season": "Summer",
+        "common_issues": "Late Blight, Blossom End Rot"
+    }
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Advisory</title>
+    <!-- Modern sans-serif font matching the minimalist design -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* The main container holding the background image */
+        .advisory-container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Placeholder nature background - replace with actual local image if needed */
+            background-image: url('https://images.unsplash.com/photo-1592982537447-6f2ec5c8bf62?q=80&w=2670&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 50% opacity dark overlay to make white text highly readable */
+        .dark-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* 50% opacity dark overlay */
+            z-index: 1;
+        }
+
+        /* The actual content box */
+        .content-box {
+            position: relative;
+            z-index: 2; /* Sits above the dark overlay */
+            color: #FFFFFF; /* High contrast white text */
+            width: 90%;
+            max-width: 600px;
+            padding: 2.5rem 2rem;
+            
+            /* Optional: Additional localized backdrop blur to make it feel premium */
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Top Center Bold All-Caps Sans-Serif Title */
+        .advisory-title {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Key-Value Pairs List */
+        .data-list {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Left-aligned standard sans-serif */
+        .data-list li {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            display: flex;
+            align-items: baseline;
+        }
+
+        /* Bold Labels */
+        .data-list .label {
+            font-weight: 700;
+            margin-right: 0.5rem;
+            min-width: 110px; /* Optional: Aligns values consistently */
+        }
+
+        /* Normal Values */
+        .data-list .value {
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        /* Remarks Paragraph */
+        .advisory-remarks {
+            text-align: left;
+            font-size: 0.95rem; /* Slightly smaller, regular-weight */
+            font-weight: 400;
+            line-height: 1.6;
+            opacity: 0.85; /* Soften the white slightly so it doesn't distract from the key pairs */
+        }
+    </style>
+</head>
+<body>
+
+    <main class="advisory-container">
+        <!-- Semi-transparent dark overlay -->
+        <div class="dark-overlay"></div>
+        
+        <!-- Content Area -->
+        <article class="content-box">
+            <h1 class="advisory-title">SMART ADVISORY</h1>
+            
+            <ul class="data-list">
+                <li><span class="label">Primary ID:</span> <span class="value">Tomato pink</span></li>
+                <li><span class="label">Issues:</span> <span class="value">Early Blight</span></li>
+                <li><span class="label">Severity:</span> <span class="value">Heuristic</span></li>
+                <li><span class="label">Confidence:</span> <span class="value">85%</span></li>
+            </ul>
+
+            <p class="advisory-remarks">
+                All AI links are saturated. Diagnosis is limited. Heuristic classification shows Early Blight symptoms (85% confidence). Symptoms: small, dark spots with concentric rings on lower leaves. Advice: Use fungicides like Chlorothalonil or Mancozeb, and improve air circulation.
+            </p>
+        </article>
+    </main>
+
+</body>
+</html>

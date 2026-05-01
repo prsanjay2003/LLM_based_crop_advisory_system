@@ -1,162 +1,159 @@
-"""
-pages/community.py
-------------------
-Community & Q&A page:
-- Simple forum-like view with farmer questions and expert replies.
-- Uses AI to instantly answer new questions.
-"""
-
-from __future__ import annotations
-
-import os
+"""pages/community.py - Community Forum with fixed layout"""
 import streamlit as st
-from database import init_db, add_question, get_questions, delete_question
-from utils import render_sidebar_chatbot, apply_custom_styles, get_agri_bot_response
+import json
+import os
+from datetime import datetime
+import sys
+from pathlib import Path
 
-def _translate_label(en: str, kn: str, hi: str) -> str:
-    lang = st.session_state.get("language", "en")
-    if lang == "kn":
-        return kn
-    if lang == "hi":
-        return hi
-    return en
+root_path = str(Path(__file__).resolve().parent.parent)
+if root_path not in sys.path:
+    sys.path.append(root_path)
 
-def submit_question():
-    """
-    Callback to handle question submission.
-    1. Gets data from session state.
-    2. Calls AI for an answer.
-    3. Saves to DB.
-    4. Clears inputs.
-    """
-    # 1. Get Values
-    name = st.session_state.get("user_name", "").strip()
-    location = st.session_state.get("forum_location", "").strip()
-    question = st.session_state.get("user_question", "").strip()
-    
-    if not (name and location and question):
-        st.error("Please fill all fields!")
-        return
+from utils import render_sidebar_chatbot, apply_custom_styles, render_hero_banner
 
-    # 2. Get AI Answer
-    # We use a spinner in the main UI, but since this is a callback, we can't easily render it 
-    # unless we manage state carefully. Streamlit callbacks run before rendering.
-    # So we'll just do the work. It might pause the UI for a second.
-    try:
-        context = f"Farmer Name: {name}, Location: {location}. Question: {question}"
-        # Fetch AI response (forcing English or current language)
-        lang = st.session_state.get("language", "en")
-        ai_response = get_agri_bot_response(history=[], user_input=question, context=context, language=lang)
-    except Exception as e:
-        ai_response = f"Analysis pending. (System Error: {e})"
+USER_FILE = "community_users.json"
+POSTS_FILE = "community_posts.json"
 
-    # 3. Save to Database
-    # Note: 'add_question' in database.py must accept 'answer' argument
-    add_question(name, location, question, answer=ai_response)
-    
-    # 4. Clear Inputs
-    # 4. Clear Inputs
-    st.session_state["user_name"] = ""
-    st.session_state["user_question"] = ""
-    # We DO NOT clear shared location preference, but we might check if user manually changed it.
-    # For simplicity, we just clear the specific input key, forcing a reload from default on next run if we weren't using state directly.
-    # However, st.text_input with key binds 2-way. If we clear it, it clears.
-    # Better to leave location filled for next question? Let's clear it to be safe or keep it.
-    # User requested: "Location ... should already say 'Tumakuru'" -> This implies it persists or reloads from shared.
-    # We can clear it, but maybe we shouldn't. Let's ONLY clear name/question.
-    # st.session_state["user_location"] = ""
-    
-    # Success message will be shown on re-render if we want, or we just rely on the new item appearing.
-    st.toast("Question submitted and answered!")
+if not os.path.exists(USER_FILE):
+    with open(USER_FILE, "w") as f: json.dump({}, f)
+if not os.path.exists(POSTS_FILE):
+    with open(POSTS_FILE, "w") as f: json.dump([], f)
 
-def main() -> None:
-    st.set_page_config(page_title="AgriAdvisor – Community", page_icon="👥", layout="wide", initial_sidebar_state="expanded")
+def load_data(file):
+    with open(file, "r") as f: return json.load(f)
+
+def save_data(file, data):
+    with open(file, "w") as f: json.dump(data, f)
+
+def main():
+    st.set_page_config(page_title="Community Forum", layout="wide", initial_sidebar_state="expanded")
     apply_custom_styles()
+    render_hero_banner(
+        " Community Forum",
+        "Share knowledge and get AI-powered insights",
+        height="160px"
+    )
     render_sidebar_chatbot()
-    
-    st.markdown("### 👥 " + _translate_label("Community & Q&A", "ಸಮುದಾಯ ಮತ್ತು ಪ್ರಶ್ನೋತ್ತರ", "समुदाय और प्रश्न‑उत्तर"))
-    
-    # Ensure DB is ready
-    init_db()
 
-    # --- Display Existing Questions ---
-    # --- Display Existing Questions ---
-    
-    # Filter: Show questions from the selected district
-    shared_district = st.session_state.get('shared_district', 'Unknown Region')
-    filter_loc = st.checkbox(f"Show questions from {shared_district}", value=True)
-    
-    all_threads = get_questions()
-    
-    # Filter Logic
-    if filter_loc and shared_district != 'Unknown Region':
-        threads = [t for t in all_threads if shared_district.lower() in t.get('location', '').lower()]
-    else:
-        threads = all_threads
-    
-    if not threads:
-        st.info("No questions found." if filter_loc else "No questions yet. Be the first to ask!")
-    
-    for t in threads:
-        # Handle cases where keys might be missing if DB is old
-        user = t.get('user', 'Anonymous')
-        loc = t.get('location', 'Unknown')
-        q_text = t.get('question', '')
-        ans = t.get('answer', '')
+    if 'logged_in' not in st.session_state:
+        st.session_state.logged_in = False
+
+    if not st.session_state.logged_in:
+        tab1, tab2 = st.tabs(["Login", "Register"])
         
-        # Layout: Delete button on left, Expander on right
-        col_del, col_content = st.columns([1, 15])
-        
-        with col_del:
-            # Small delete button
-            if st.button("🗑️", key=f"del_{t['id']}", help="Delete this question"):
-                delete_question(t['id'])
-                st.toast("Question Deleted!")
-                st.rerun()
-                
-        with col_content:
-            label = f"❓ {user} ({loc}): {q_text}"
-            
-            # Default to closed, open if it looks interesting or is very new could be logic, but standard is closed
-            with st.expander(label, expanded=False):
-                if ans:
-                    st.markdown(f"**💡 AI Expert:** {ans}")
+        with tab1:
+            st.subheader("Login")
+            l_user = st.text_input("Username", key="login_user")
+            l_pass = st.text_input("Password", type="password", key="login_pass")
+            if st.button("Login", type="primary"):
+                users = load_data(USER_FILE)
+                if l_user in users and users[l_user]["password"] == l_pass:
+                    st.session_state.logged_in = True
+                    st.session_state.current_user = l_user
+                    st.session_state.current_community = users[l_user]["community"]
+                    st.success("Logged in!")
+                    st.rerun()
                 else:
-                    st.warning("Waiting for expert reply...")
-
-    st.markdown("---")
-    st.subheader(_translate_label("Ask a new question", "ಹೊಸ ಪ್ರಶ್ನೆ ಕೇಳಿ", "नया प्रश्न पूछें"))
-    
-    # --- Input Form (Session State Driven) ---
-    col1, col2 = st.columns(2)
-    with col1:
-        st.text_input(
-            _translate_label("Your Name", "ನಿಮ್ಮ ಹೆಸರು", "तुम्हारा नाम"), 
-            key="user_name"
-        )
-
-    with col2:
-        # Auto-fill using shared session data
-        if "forum_location" not in st.session_state:
-             st.session_state.forum_location = st.session_state.get('shared_district', '')
-             
-        st.text_input(
-            _translate_label("Your Location", "ಸ್ಥಳ", "स्थान"), 
-            key="forum_location"
-        )
+                    st.error("Invalid credentials.")
+                    
+        with tab2:
+            st.subheader("Register")
+            r_user = st.text_input("Username", key="reg_user")
+            r_pass = st.text_input("Password", type="password", key="reg_pass")
+            r_comm = st.selectbox("Community", [f"Community {i}" for i in range(1, 6)], key="reg_comm")
+            if st.button("Register", type="primary"):
+                users = load_data(USER_FILE)
+                if r_user in users:
+                    st.error("Username exists!")
+                elif not r_user or not r_pass:
+                    st.error("Fill all fields.")
+                else:
+                    users[r_user] = {"password": r_pass, "community": r_comm}
+                    save_data(USER_FILE, users)
+                    st.success("Registration successful! Please login.")
+    else:
+        st.write(f"### Welcome {st.session_state.current_user}! ({st.session_state.current_community})")
         
-    st.text_area(
-        _translate_label("Your question", "ನಿಮ್ಮ ಪ್ರಶ್ನೆ", "आपका प्रश्न"),
-        height=100,
-        key="user_question"
-    )
-    
-    # Submit Button with Callback
-    st.button(
-        _translate_label("Submit & Get Answer", "ಪ್ರಶ್ನೆ ಕಳುಹಿಸಿ", "उत्तर प्राप्त करें"),
-        on_click=submit_question,
-        type="primary"
-    )
+        with st.sidebar:
+            if st.button("Logout"):
+                st.session_state.logged_in = False
+                st.session_state.current_user = None
+                st.session_state.current_community = None
+                st.rerun()
+
+        # Post new question
+        st.markdown("<div class='dashboard-card'>", unsafe_allow_html=True)
+        st.subheader(" Ask a Question")
+        new_q = st.text_area("What's on your mind?", key="new_q_input", height=100)
+        if st.button("Post Question", type="primary"):
+            if new_q.strip():
+                posts = load_data(POSTS_FILE)
+                max_id = max([p.get('id', 0) for p in posts]) if posts else 0
+                new_post = {
+                    "id": max_id + 1,
+                    "author": st.session_state.current_user,
+                    "community": st.session_state.current_community,
+                    "question": new_q.strip(),
+                    "timestamp": str(datetime.now()),
+                    "replies": []
+                }
+                posts.insert(0, new_post)
+                save_data(POSTS_FILE, posts)
+                st.success("Question posted!")
+                st.rerun()
+            else:
+                st.error("Question cannot be empty.")
+        st.markdown("</div>", unsafe_allow_html=True)
+        
+        # Feed
+        st.markdown("###  Community Feed")
+        posts = load_data(POSTS_FILE)
+        
+        if not posts:
+            st.info("No questions yet. Be the first to ask!")
+            
+        for post in posts:
+            with st.container():
+                st.markdown("<div class='dashboard-card' style='position: relative;'>", unsafe_allow_html=True)
+                
+                # Header with Author and Delete button row
+                c_header, c_delete = st.columns([0.85, 0.15])
+                with c_header:
+                    st.markdown(f"**{post['author']}** from **{post['community']}**")
+                with c_delete:
+                    if st.button("Delete", key=f"del_{post['id']}", use_container_width=True):
+                        current_posts = load_data(POSTS_FILE)
+                        current_posts = [p for p in current_posts if p['id'] != post['id']]
+                        save_data(POSTS_FILE, current_posts)
+                        st.rerun()
+
+                st.markdown(f"<div class='insight-tip' style='margin: 0.5rem 0;'>{post['question']}</div>", unsafe_allow_html=True)
+                
+                with st.expander(f" Replies ({len(post['replies'])})"):
+                    for reply in post['replies']:
+                        st.markdown(f"> **{reply['author']}**: {reply['text']}")
+                    
+                    reply_text = st.text_input("Add a reply...", key=f"reply_input_{post['id']}")
+                    if st.button("Reply", key=f"reply_btn_{post['id']}"):
+                        if reply_text.strip():
+                            current_posts = load_data(POSTS_FILE)
+                            for p in current_posts:
+                                if p['id'] == post['id']:
+                                    p['replies'].append({
+                                        "author": st.session_state.current_user,
+                                        "community": st.session_state.current_community,
+                                        "text": reply_text.strip(),
+                                        "timestamp": str(datetime.now())
+                                    })
+                                    break
+                            save_data(POSTS_FILE, current_posts)
+                            st.success("Reply added!")
+                            st.rerun()
+                        else:
+                            st.error("Reply cannot be empty.")
+                
+                st.markdown("</div>", unsafe_allow_html=True)
 
 if __name__ == "__main__":
     main()

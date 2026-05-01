@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Overview — AgriAdvisor Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Navigation Header -->
+        <header style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 2rem 0;">
+            <div style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--neon-cyan);">
+                AgriAdvisor <span style="color: var(--neon-green);">Pro</span>
+            </div>
+            <nav style="display: flex; gap: 2rem;">
+                <a href="index.html" style="text-decoration: none; color: var(--neon-cyan); font-weight: 700; border-bottom: 2px solid var(--neon-cyan);">Overview</a>
+                <a href="advisor.html" style="text-decoration: none; color: var(--text-muted); font-weight: 500;">Advisor</a>
+                <a href="market.html" style="text-decoration: none; color: var(--text-muted); font-weight: 500;">Market</a>
+                <a href="analytics.html" style="text-decoration: none; color: var(--text-muted); font-weight: 500;">Analytics</a>
+                <a href="community.html" style="text-decoration: none; color: var(--text-muted); font-weight: 500;">Community</a>
+            </nav>
+            <div style="display: flex; gap: 1rem;">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <button class="btn">Deploy App</button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-banner" style="height: 280px; margin-bottom: 1rem;">
+            <div class="hero-content" style="max-width: 750px;">
+                <h1 class="hero-title" style="font-size: 3.2rem;">Precision Farm Hub</h1>
+                <p class="hero-subtitle">Localized insights for your land. Real-time telemetry, NDVI monitoring, and AI-driven sustainable growth strategies.</p>
+            </div>
+            <div style="position: absolute; right: -5%; top: -10%; width: 400px; height: 400px; background: rgba(136, 176, 75, 0.08); border-radius: 50%; filter: blur(60px); z-index: 1;"></div>
+        </section>
+
+        <!-- Farm Controls / Selection -->
+        <div class="ag-card" style="margin-top: -1.5rem; position: relative; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; align-items: flex-end; padding: 1.5rem; border: none; box-shadow: 0 15px 30px rgba(0,0,0,0.08);">
+            <div>
+                <label class="label-tiny">District</label>
+                <select id="district-select" class="input-minimal"><option>Mandya</option></select>
+            </div>
+            <div>
+                <label class="label-tiny">Taluk / Sub-district</label>
+                <select id="taluk-select" class="input-minimal"><option>Maddur</option><option>Malavalli</option></select>
+            </div>
+            <div>
+                <label class="label-tiny">Main Crop</label>
+                <select id="crop-select" class="input-minimal"><option>Paddy</option><option>Sugarcane</option></select>
+            </div>
+            <button class="btn" onclick="refreshDashboard()" style="height: 48px;">Update Signals</button>
+        </div>
+
+        <!-- Real-Time Metrics & Sensors -->
+        <div class="module-header" style="margin-top: 2.5rem;">
+            <h2 class="module-title">Farm Health & Weather Telemetry</h2>
+            <div style="color: var(--neon-green); font-weight: 700; font-size: 0.9rem;">
+                <span class="pulse-dot"></span> STATION: MANDYA_AGRI_CORE_01
+            </div>
+        </div>
+
+        <div class="bento-grid" style="grid-template-columns: repeat(4, 1fr);">
+            <!-- NDVI Health Card -->
+            <div class="ag-card" style="border-top: 4px solid var(--neon-green);">
+                <h3><img src="https://img.icons8.com/ios-filled/50/88b04b/leaf.png" width="20"> Vegetation Health</h3>
+                <div class="card-value" id="ndvi-value">0.78</div>
+                <div class="card-footer" id="ndvi-footer">NDVI (Excellent)</div>
+            </div>
+
+            <!-- Temp Card -->
+            <div class="ag-card" style="border-top: 4px solid var(--neon-cyan);">
+                <h3><img src="https://img.icons8.com/ios-filled/50/7a3028/thermometer.png" width="20"> Temperature</h3>
+                <div class="card-value" id="temp-value">28.4°C</div>
+                <div class="card-footer" id="weather-cond">Sunny / Clear</div>
+            </div>
+
+            <!-- Humidity Card -->
+            <div class="ag-card" style="border-top: 4px solid var(--accent-gold);">
+                <h3><img src="https://img.icons8.com/ios-filled/50/d4a76a/hygrometer.png" width="20"> Humidity</h3>
+                <div class="card-value" id="hum-value">45%</div>
+                <div class="card-footer">Optimal Range</div>
+            </div>
+
+            <!-- Rain Card -->
+            <div class="ag-card" style="border-top: 4px solid #4a90e2;">
+                <h3><img src="https://img.icons8.com/ios-filled/50/4a90e2/rain.png" width="20"> Rainfall</h3>
+                <div class="card-value" id="rain-value">0.0mm</div>
+                <div class="card-footer">Past 24 Hours</div>
+            </div>
+        </div>
+
+        <!-- AI insights Overview -->
+        <div class="grid-2" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+            
+            <!-- Today's Deep Insight -->
+            <div class="ag-card" style="background: rgba(136, 176, 75, 0.05); border: 1px solid rgba(136, 176, 75, 0.2);">
+                <div style="display: flex; gap: 1.2rem; align-items: flex-start;">
+                    <div style="background: var(--neon-green); padding: 0.8rem; border-radius: 12px;">
+                        <img src="https://img.icons8.com/ios-filled/50/ffffff/light-at-the-end-of-tunnel.png" width="24">
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem; color: var(--neon-green);">Today's AI Insight</h3>
+                        <p id="bot-insight" style="line-height: 1.6; color: var(--text-main); font-weight: 500;">
+                            Live monitoring indicates high soil moisture saturation from yesterday's micro-rain. Skip irrigation for the next 48 hours to prevent root rot in your Paddy field.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sustainability Metrics -->
+            <div class="ag-card" style="display: flex; flex-direction: column; justify-content: center;gap: 0.8rem; padding: 1.2rem;">
+                <div class="metric-row"><span>Yield Outlook</span><span class="v-opt">+12% Projected</span></div>
+                <div class="metric-row"><span>Water Saving</span><span class="v-opt">15% Efficiency</span></div>
+                <div class="metric-row"><span>Fertilizer Saving</span><span class="v-opt">Saving: ₹1,200</span></div>
+            </div>
+        </div>
+
+        <!-- Floating Action Button for Bot -->
+        <div id="ai-bot-toggle" class="floating-bot">
+            <img src="https://img.icons8.com/ios-filled/50/ffffff/robot-2.png" width="30">
+        </div>
+
+        <!-- Audio Interface Visualizer (Hidden by default) -->
+        <div id="voice-overlay" class="voice-overlay" style="display: none;">
+            <div class="voice-content">
+                <div class="voice-waves"><span></span><span></span><span></span><span></span></div>
+                <h3>Listening to your Question...</h3>
+                <p>Speak in Kannada, Hindi or English</p>
+                <button class="btn btn-secondary" onclick="toggleVoiceOutput()">Stop Listening</button>
+            </div>
+        </div>
+
+        <footer style="margin-top: 4rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; padding-bottom: 3rem;">
+             2026 AgriAdvisor Pro v4.0. Precision Agriculture Ecosystem.
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="bot.js"></script>
+</body>
+</html>

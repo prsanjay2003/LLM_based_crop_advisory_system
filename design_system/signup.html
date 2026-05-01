@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — AgriAdvisor Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1.5rem; background: #eef2ee;">
+    <div class="ag-card" style="width: 100%; max-width: 500px; background: #fff; padding: 3rem; text-align: center; border: 1px solid var(--glass-border); box-shadow: 0 40px 100px rgba(0,0,0,0.1);">
+        <div style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--neon-cyan); margin-bottom: 0.3rem;">
+            AgriAdvisor <span style="color: var(--neon-green);">Pro</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">Join the sustainable farming revolution in Karnataka.</p>
+        
+        <form id="signup-form">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem;">
+                <div style="text-align: left;">
+                    <label style="display:block; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); margin-bottom: 0.4rem; text-transform: uppercase;">First Name</label>
+                    <input type="text" placeholder="John" style="width: 100%; padding: 0.9rem; border: 1px solid #eee; border-radius: 12px; font-family: inherit; font-size: 0.95rem;">
+                </div>
+                <div style="text-align: left;">
+                    <label style="display:block; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); margin-bottom: 0.4rem; text-transform: uppercase;">Last Name</label>
+                    <input type="text" placeholder="Doe" style="width: 100%; padding: 0.9rem; border: 1px solid #eee; border-radius: 12px; font-family: inherit; font-size: 0.95rem;">
+                </div>
+            </div>
+
+            <div style="text-align: left; margin-bottom: 1.2rem;">
+                <label style="display:block; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); margin-bottom: 0.4rem; text-transform: uppercase;">Farm Location / District</label>
+                <select style="width: 100%; padding: 0.9rem; border: 1px solid #eee; border-radius: 12px; font-family: inherit; font-size: 0.95rem; background:#fff;">
+                    <option>Mandya</option>
+                    <option>Mysuru</option>
+                    <option>Raichur</option>
+                </select>
+            </div>
+
+            <div style="text-align: left; margin-bottom: 1.2rem;">
+                <label style="display:block; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); margin-bottom: 0.4rem; text-transform: uppercase;">Phone Number (+91)</label>
+                <input type="text" placeholder="+91 XXXX XXXX XX" style="width: 100%; padding: 0.9rem; border: 1px solid #eee; border-radius: 12px; font-family: inherit; font-size: 0.95rem;">
+            </div>
+            
+            <div style="text-align: left; margin-bottom: 2rem;">
+                <label style="display:block; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); margin-bottom: 0.4rem; text-transform: uppercase;">Create Password</label>
+                <input type="password" placeholder="••••••••" style="width: 100%; padding: 0.9rem; border: 1px solid #eee; border-radius: 12px; font-family: inherit; font-size: 0.95rem;">
+                <p style="font-size:0.7rem; color:var(--text-muted); margin-top: 0.5rem; text-align: left;">Minimum 8 characters with a number and special character.</p>
+            </div>
+            
+            <button type="button" class="btn" onclick="window.location.href='index.html'" style="width: 100%; padding: 1.2rem; font-size: 1.1rem; border-radius: 14px;">Complete Registration</button>
+        </form>
+
+        <div style="margin-top: 2rem; font-size: 0.85rem; color: var(--text-muted);">
+            Already have an account? <a href="login.html" style="color: var(--neon-cyan); font-weight: 800; text-decoration: none;">Sign In</a>
+        </div>
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Strategist — AgriAdvisor Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Shared Header -->
+        <header style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 2rem 0;">
+            <div style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--neon-cyan);">
+                AgriAdvisor <span style="color: var(--neon-green);">Pro</span>
+            </div>
+            <nav style="display: flex; gap: 2rem;">
+                <a href="index.html" class="nav-l">Overview</a>
+                <a href="advisor.html" class="nav-l">Advisor</a>
+                <a href="market.html" class="nav-l-active">Market</a>
+                <a href="analytics.html" class="nav-l">Analytics</a>
+                <a href="community.html" class="nav-l">Community</a>
+            </nav>
+            <div style="display: flex; gap: 1rem;">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <button class="btn">Deploy App</button>
+            </div>
+        </header>
+
+        <section class="hero-banner" style="height: 220px;">
+            <div class="hero-content">
+                <h1 class="hero-title">Market Strategy Intelligence</h1>
+                <p class="hero-subtitle">Optimize your harvest timing and profit margins with real-time APMC price data and AI-driven market yield forecasting.</p>
+            </div>
+        </section>
+
+        <!-- Dynamic Context for Market -->
+        <div class="ag-card" style="margin-top: -1.5rem; position: relative; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; align-items: flex-end; padding: 1.5rem;">
+            <div><label class="label-tiny">Farm Location</label><select id="m-loc" class="input-minimal"><option>Mandya</option></select></div>
+            <div><label class="label-tiny">Target Market</label><select id="m-market" class="input-minimal"><option>Mandya APMC</option><option>Maddur APMC</option></select></div>
+            <div><label class="label-tiny">Active Crop</label><select id="m-crop" class="input-minimal"><option>Paddy</option><option>Sugarcane</option></select></div>
+            <button class="btn" style="height: 48px;">Refresh Market Uplink</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+            
+            <!-- Revenue & Yield Projection -->
+            <div class="ag-card" style="border-top: 5px solid var(--accent-gold);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.4rem; color: var(--neon-cyan);">Harvest Revenue Strategy</h3>
+                    <div style="background: rgba(122, 48, 40, 0.05); padding: 0.6rem 1.2rem; border-radius: 20px; font-weight: 700; color: var(--neon-cyan); border: 1px solid var(--neon-cyan);">Season: Kharif 2026</div>
+                </div>
+                
+                <div class="bento-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem;">
+                    <div>
+                        <span style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Estimated Yield</span>
+                        <div class="card-value" style="font-size: 2.5rem; color: var(--neon-cyan);">2,850 kg</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem;">Per Acre Strategy</div>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Total Cost</span>
+                        <div class="card-value" style="font-size: 2.5rem; color: var(--neon-cyan);">₹14,200</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem;">Per Acre Investment</div>
+                    </div>
+                </div>
+
+                <div style="background: rgba(136, 176, 75, 0.05); padding: 2rem; border-radius:12px; border: 1px solid var(--neon-green);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h4 style="font-size: 1.1rem; color: var(--neon-green);">Profitability Index</h4>
+                        <span style="color: var(--neon-green); font-weight: 800; font-size: 1.2rem;">+22.4% ROI</span>
+                    </div>
+                    <div style="height: 12px; background: rgba(0,0,0,0.05); border-radius: 6px; position: relative; margin-bottom: 1.5rem;">
+                        <div style="position: absolute; left: 0; top: 0; height: 100%; width: 78%; background: var(--neon-green); border-radius: 6px;"></div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+                        Recommended Selling Window: Week 3 of April. APMC price expected to peak due to low supply from neighboring districts. Avoid immediate harvest to capture +5% premium.
+                    </p>
+                </div>
+            </div>
+
+            <!-- APMC Real-time Price Sidebar -->
+            <div class="ag-card" style="border-left: 5px solid var(--neon-cyan);">
+                <h3 style="font-size: 1.1rem; margin-bottom: 1.5rem;">Nearby Markets</h3>
+                <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items:center; border-bottom: 1px solid rgba(0,0,0,0.04); padding-bottom: 0.8rem;">
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.95rem;">Mandya Main Market</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Current Price: ₹42.5/kg</div>
+                        </div>
+                        <span style="color: #ff3366; font-weight: 800; font-size: 0.85rem;">▼ -1.2%</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items:center; border-bottom: 1px solid rgba(0,0,0,0.04); padding-bottom: 0.8rem;">
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.95rem;">Maddur APMC</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Current Price: ₹44.8/kg</div>
+                        </div>
+                        <span style="color: var(--neon-green); font-weight: 800; font-size: 0.85rem;">▲ +3.1%</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items:center; border-bottom: 1px solid rgba(0,0,0,0.04); padding-bottom: 0.8rem;">
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.95rem;">Malavalli Market</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Current Price: ₹41.2/kg</div>
+                        </div>
+                        <span style="color: #ff3366; font-weight: 800; font-size: 0.85rem;">▼ -2.4%</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 2rem; font-size: 0.85rem;">View Full Market Map</button>
+            </div>
+
+        </div>
+
+    </div>
+    <script src="main.js"></script>
+    <script src="bot.js"></script>
+</body>
+</html>

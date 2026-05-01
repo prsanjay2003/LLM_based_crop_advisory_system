@@ -1,3 +1,5 @@
 {
+    "python.defaultInterpreterPath": ".venv\\Scripts\\python.exe",
+    "python.analysis.extraPaths": ["."],
     "git.ignoreLimitWarning": true
 }

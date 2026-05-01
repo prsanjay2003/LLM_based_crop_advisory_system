@@ -1,0 +1,351 @@
+/*
+ * Earthy & Organic Premium Design System
+ * Based on AgriAdvisor Pro v4.0
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;700;800&display=swap');
+
+:root {
+    /* Color Palette */
+    --bg-color: #f6f8f6;
+    --neon-green: #88b04b;
+    --neon-cyan: #7a3028; /* Terracotta / Deep Earthy Red */
+    --accent-gold: #d4a76a;
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(122, 48, 40, 0.25);
+    --glass-shadow: 0 12px 40px 0 rgba(122, 48, 40, 0.15); 
+    --text-main: #1E293B;     
+    --text-muted: #1E293B;
+    
+    /* Layout */
+    --border-radius-lg: 24px;
+    --border-radius-md: 16px;
+    --border-radius-sm: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    background-image: linear-gradient(rgba(246, 248, 246, 0.55), rgba(233, 236, 233, 0.65)), url('../background\ image.jpeg');
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+}
+
+/* Glassmorphic Container */
+.container {
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* Navigation Header */
+header {
+    margin-bottom: 1.5rem;
+}
+
+nav a.nav-l {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    padding: 0.5rem 0;
+}
+
+nav a.nav-l:hover {
+    color: var(--neon-cyan);
+}
+
+nav a.nav-l-active {
+    text-decoration: none;
+    color: var(--neon-cyan);
+    font-weight: 700;
+    border-bottom: 2.5px solid var(--neon-cyan);
+    padding: 0.5rem 0;
+}
+
+/* Minimalist Inputs */
+.label-tiny {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.input-minimal {
+    width: 100%;
+    border: 1px solid #eee;
+    padding: 0.85rem;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #fff;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+}
+
+.input-minimal:focus {
+    border-color: var(--neon-green);
+    outline: none;
+    box-shadow: 0 0 10px rgba(136, 176, 75, 0.1);
+}
+
+/* Hero Banner */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 3.5rem;
+    background: linear-gradient(135deg, rgba(246, 248, 246, 0.4), rgba(136, 176, 75, 0.1));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.hero-content {
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero-title {
+    font-size: 3.8rem;
+    font-weight: 800;
+    margin: 0;
+    background: linear-gradient(135deg, #7a3028 0%, #88b04b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+/* Bento Grid */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Agri-Card */
+.ag-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-md);
+    padding: 1.8rem;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.ag-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(122, 48, 40, 0.15);
+    border-color: rgba(136, 176, 75, 0.4);
+}
+
+.ag-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.card-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #000000;
+    margin: 0.5rem 0;
+}
+
+.card-footer {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+}
+
+/* Sustainability Metrics */
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.metric-row span:first-child {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.metric-row span.v-opt {
+    color: var(--neon-green);
+    font-weight: 800;
+    font-size: 0.92rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background: var(--neon-green);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    font-weight: 700;
+    padding: 0.8rem 1.8rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn:hover {
+    background: var(--neon-cyan);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(122, 48, 40, 0.25);
+}
+
+.btn-secondary {
+    background: var(--glass-bg);
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+}
+
+/* Floating AI Bot */
+.floating-bot {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 70px;
+    height: 70px;
+    background: var(--neon-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 35px rgba(136, 176, 75, 0.4);
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.floating-bot:hover {
+    transform: scale(1.1);
+    background: var(--neon-cyan);
+}
+
+/* Voice Interface Overlay */
+.voice-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(246, 248, 246, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.voice-content {
+    background: #fff;
+    padding: 4rem;
+    border-radius: 30px;
+    box-shadow: 0 50px 120px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+}
+
+.voice-waves {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    height: 80px;
+    margin-bottom: 2rem;
+}
+
+.voice-waves span {
+    width: 8px;
+    height: 30px;
+    background: var(--neon-green);
+    border-radius: 4px;
+    animation: wave 1.2s infinite ease-in-out;
+}
+
+@keyframes wave {
+    0%, 100% { transform: scaleY(0.7); }
+    50% { transform: scaleY(1.5); }
+}
+
+/* Standard Animations */
+.pulse-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #88b04b;
+    border-radius: 50%;
+    margin-right: 4px;
+    animation: pulse-green 2.5s infinite;
+}
+
+@keyframes pulse-green {
+    0% { transform: scale(1); box-shadow: 0 0 0px var(--neon-green); }
+    50% { transform: scale(1.2); box-shadow: 0 0 10px var(--neon-green); }
+    100% { transform: scale(1); box-shadow: 0 0 0px var(--neon-green); }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+}

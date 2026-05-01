@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Crop Advisor — AgriAdvisor Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Shared Header -->
+        <header style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 2rem 0;">
+            <div style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--neon-cyan);">
+                AgriAdvisor <span style="color: var(--neon-green);">Pro</span>
+            </div>
+            <nav style="display: flex; gap: 2rem;">
+                <a href="index.html" class="nav-l">Overview</a>
+                <a href="advisor.html" class="nav-l-active">Advisor</a>
+                <a href="market.html" class="nav-l">Market</a>
+                <a href="analytics.html" class="nav-l">Analytics</a>
+                <a href="community.html" class="nav-l">Community</a>
+            </nav>
+            <div style="display: flex; gap: 1rem;">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <button class="btn">Deploy App</button>
+            </div>
+        </header>
+
+        <section class="hero-banner" style="height: 220px;">
+            <div class="hero-content">
+                <h1 class="hero-title">AI Crop Advisor</h1>
+                <p class="hero-subtitle">Identify diseases, nutrient deficiencies, and receive localized precision solutions via Gemini Vision AI integration.</p>
+            </div>
+        </section>
+
+        <!-- Dynamic Context for Advisor -->
+        <div class="ag-card" style="margin-top: -1.5rem; position: relative; z-index: 10; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: flex-end; padding: 1.5rem;">
+            <div>
+                <label class="label-tiny">Target Crop</label>
+                <select id="adv-crop" class="input-minimal"><option>Paddy</option><option>Sugarcane</option><option>Mango</option></select>
+            </div>
+            <div>
+                <label class="label-tiny">Farm Location</label>
+                <select id="adv-loc" class="input-minimal"><option>Mandya</option><option>Mysuru</option></select>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-secondary" style="flex: 1;">Language: EN</button>
+                <button class="btn" onclick="startDetection()" style="flex: 2;">Start Diagnosis</button>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+            <!-- Upload Photo Section -->
+            <div class="ag-card" style="padding: 3rem; text-align: center; border: 2px dashed var(--glass-border); position: relative;">
+                <img src="https://img.icons8.com/ios/100/88b04b/camera.png" width="80" height="80">
+                <h3 style="margin-top: 1.5rem; justify-content: center; color: var(--neon-green);">Upload Crop Photo</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Show leaves, fruits or symptoms clearly for 92%+ accuracy.</p>
+                <input type="file" id="adv-upload" style="display: none;">
+                <button class="btn" style="padding: 1rem 3rem; font-size:1.1rem" onclick="document.getElementById('adv-upload').click()">Selection From Gallery</button>
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-secondary" style="font-size:0.9rem">Or Use Live Camera (PWA)</button>
+                </div>
+            </div>
+
+            <!-- Side Analysis Feed -->
+            <div class="ag-card">
+                <h3>Latest Diagnosis</h3>
+                <div style="margin-top: 1.5rem; border-left: 4px solid var(--neon-cyan); padding-left: 1rem;">
+                    <span id="adv-issue" style="font-weight: 700; font-size: 1.1rem; color: var(--neon-cyan);">Rice Leaf Blast (Early Stage)</span>
+                    <p id="adv-severity" style="font-size: 0.9rem; color: #ff3366; margin-top: 0.5rem; font-weight:700">Severity: Moderate</p>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; line-height: 1.6;">
+                        Confidence: <span id="adv-conf">94.2% (EfficientNet Core)</span>
+                        <br><br>
+                        <b>Verified Solution:</b> Reduce evening irrigation immediately to cut humidity levels. Apply organic neem oil / Copper-based fungicide as per dosage schedule. 
+                    </p>
+                    <button class="btn btn-secondary" style="margin-top: 1.5rem; width: 100%;font-size: 0.85rem;">View Full Protocol</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="main.js"></script>
+    <script src="bot.js"></script>
+</body>
+</html>

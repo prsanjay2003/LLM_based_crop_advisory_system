@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #849a86;       /* Sage Green */
+  --secondary: #e8ede9;     /* Soft Sage Background */
+  --background: #fdfcf9;    /* Earthy Off-White */
+  --surface: #ffffff;       /* Pure White Cards */
+  --text-dark: #2c2a29;     /* Soft Charcoal */
+  --text-light: #737373;    /* Muted Text */
+  --accent: #cc705b;        /* Terracotta */
+  --border: rgba(132, 154, 134, 0.2); /* Sage green tinted borders */
+  --shadow-sm: 0 4px 10px rgba(132, 154, 134, 0.05); /* organic shadow */
+  --shadow-md: 0 10px 30px rgba(132, 154, 134, 0.15); /* deeper organic shadow */
+  --shadow-lg: 0 20px 40px rgba(132, 154, 134, 0.2);
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-dark);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Base resets */
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
