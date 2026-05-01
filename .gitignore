@@ -12,3 +12,8 @@ requirements
 temp_research
 temp_research_utf8
 Vision_Model_Finetuning_Colab
+sanju_65_split/
+node_modules/
+*.env
+*.env.example
+frontend/*.safetensors
